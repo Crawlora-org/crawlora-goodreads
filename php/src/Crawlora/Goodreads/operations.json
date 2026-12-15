@@ -1,0 +1,365 @@
+{
+  "platform": "goodreads",
+  "operationCount": 10,
+  "operationIds": [
+    "goodreads-author",
+    "goodreads-author-books",
+    "goodreads-author-quotes",
+    "goodreads-book",
+    "goodreads-book-editions",
+    "goodreads-book-reviews",
+    "goodreads-genre",
+    "goodreads-list",
+    "goodreads-lists",
+    "goodreads-search"
+  ],
+  "methods": {
+    "author": "goodreads-author",
+    "author_books": "goodreads-author-books",
+    "author_quotes": "goodreads-author-quotes",
+    "book": "goodreads-book",
+    "book_editions": "goodreads-book-editions",
+    "book_reviews": "goodreads-book-reviews",
+    "genre": "goodreads-genre",
+    "list": "goodreads-list",
+    "lists": "goodreads-lists",
+    "search": "goodreads-search"
+  },
+  "operations": {
+    "goodreads-author": {
+      "id": "goodreads-author",
+      "method": "GET",
+      "path": "/goodreads/author/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Goodreads author id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "153394"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goodreads-author-books": {
+      "id": "goodreads-author-books",
+      "method": "GET",
+      "path": "/goodreads/author/{id}/books",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Goodreads author id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "153394"
+        },
+        {
+          "description": "1-based page number, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goodreads-author-quotes": {
+      "id": "goodreads-author-quotes",
+      "method": "GET",
+      "path": "/goodreads/author/{id}/quotes",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Goodreads author id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "153394"
+        },
+        {
+          "description": "1-based page number, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goodreads-book": {
+      "id": "goodreads-book",
+      "method": "GET",
+      "path": "/goodreads/book/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Goodreads book id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "2767052"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goodreads-book-editions": {
+      "id": "goodreads-book-editions",
+      "method": "GET",
+      "path": "/goodreads/book/{id}/editions",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Goodreads book id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "2767052"
+        },
+        {
+          "description": "1-based page number, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goodreads-book-reviews": {
+      "id": "goodreads-book-reviews",
+      "method": "GET",
+      "path": "/goodreads/book/{id}/reviews",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Goodreads book id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "2767052"
+        },
+        {
+          "description": "Max reviews, default 10, max 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goodreads-genre": {
+      "id": "goodreads-genre",
+      "method": "GET",
+      "path": "/goodreads/genre/{name}",
+      "pathParams": [
+        "name"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Goodreads genre/shelf tag",
+          "in": "path",
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "x-example": "fantasy"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goodreads-list": {
+      "id": "goodreads-list",
+      "method": "GET",
+      "path": "/goodreads/list/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Goodreads list id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        },
+        {
+          "description": "1-based page number, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goodreads-lists": {
+      "id": "goodreads-lists",
+      "method": "GET",
+      "path": "/goodreads/lists",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "goodreads-search": {
+      "id": "goodreads-search",
+      "method": "GET",
+      "path": "/goodreads/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "hunger games"
+        },
+        {
+          "description": "Max results, default 10, max 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1620 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.AuthorBooksResponse": {
+      "properties": {
+        "author_id": {
+          "type": "string"
+        },
+        "books": {
+          "items": {
+            "$ref": "#/definitions/goodreads.BookListItem"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras returns what the page carries beyond the fields above (meta\ntags, side boxes and their links, page-number links).",
+          "type": "object"
+        },
+        "has_next": {
+          "description": "HasNext is true when the page links a next page of works.",
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.AuthorLink": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.AuthorQuotesResponse": {
+      "properties": {
+        "author_id": {
+          "type": "string"
+        },
+        "author_image_url": {
+          "type": "string"
+        },
+        "author_name": {
+          "description": "AuthorName and AuthorImageURL come from the page header and avatar.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras returns what the page carries beyond the fields above (meta\ntags, side boxes and their links, page-number links).",
+          "type": "object"
+        },
+        "has_next": {
+          "description": "HasNext is true when the page links a next page of quotes.",
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "quotes": {
+          "items": {
+            "$ref": "#/definitions/goodreads.Quote"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_count": {
+          "description": "TotalCount is the \"of N\" in \"Showing 1-30 of 11,752\": every quote the\nauthor has on Goodreads, across pages.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.AuthorResponse": {
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "average_rating": {
+          "example": 4.3,
+          "type": "number"
+        },
+        "birth_date": {
+          "example": "August 11, 1962",
+          "type": "string"
+        },
+        "birth_place": {
+          "description": "BirthPlace and DeathPlace are the places the author box prints after\n\"Born in\" and \"Died in\", such as `Portland, Maine, The United States`.",
+          "type": "string"
+        },
+        "death_date": {
+          "type": "string"
+        },
+        "death_place": {
+          "type": "string"
+        },
+        "distinct_works": {
+          "description": "DistinctWorks is the \"n distinct works\" count linked to the books list.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras returns what the page carries beyond the fields above: meta\ntags, every label/value row of the author box with its links, and each\ntitled side box (followers, blog, series, related news, polls, topics)\nwith its links.",
+          "type": "object"
+        },
+        "followers_count": {
+          "description": "FollowersCount is the number in the \"Followers (n)\" heading.",
+          "type": "integer"
+        },
+        "genres": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "example": "153394",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "influences": {
+          "description": "Influences are the authors the box lists as influences, in full (the\npage shows a shortened excerpt and keeps the whole list hidden).",
+          "items": {
+            "$ref": "#/definitions/goodreads.AuthorLink"
+          },
+          "type": "array"
+        },
+        "member_since": {
+          "description": "MemberSince is the date the author joined Goodreads, as printed.",
+          "example": "December 2013",
+          "type": "string"
+        },
+        "name": {
+          "example": "Suzanne Collins",
+          "type": "string"
+        },
+        "photos_count": {
+          "description": "PhotosCount is the number in the \"more photos (n)\" link.",
+          "type": "integer"
+        },
+        "ratings_count": {
+          "type": "integer"
+        },
+        "reviews_count": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.BookAuthor": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "description": "Role is the parenthesised credit after the name, such as `Illustrator`;\nempty for the main author.",
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.BookContributor": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "example": "Author",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.BookListItem": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "authors": {
+          "description": "Authors lists every contributor credited on the row with the role\nGoodreads prints in parentheses (`Illustrator`, `Translator`), which\nthe single `author` name above does not carry.",
+          "items": {
+            "$ref": "#/definitions/goodreads.BookAuthor"
+          },
+          "type": "array"
+        },
+        "average_rating": {
+          "example": 4.35,
+          "type": "number"
+        },
+        "editions_count": {
+          "description": "EditionsCount and EditionsURI are the \"1315 editions\" link: how many\neditions the work has and where to list them.",
+          "type": "integer"
+        },
+        "editions_uri": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "description": "ImageURL is the cover thumbnail the row shows.",
+          "type": "string"
+        },
+        "published_year": {
+          "description": "PublishedYear is the year in \"published 1997\" on the row.",
+          "example": 1997,
+          "type": "integer"
+        },
+        "ratings_count": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.BookRating": {
+      "properties": {
+        "average": {
+          "example": 4.35,
+          "type": "number"
+        },
+        "distribution": {
+          "$ref": "#/definitions/goodreads.BookRatingDistribution"
+        },
+        "ratings_count": {
+          "example": 10177796,
+          "type": "integer"
+        },
+        "reviews_count": {
+          "example": 272857,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.BookRatingDistribution": {
+      "properties": {
+        "five_star": {
+          "type": "integer"
+        },
+        "four_star": {
+          "type": "integer"
+        },
+        "one_star": {
+          "type": "integer"
+        },
+        "three_star": {
+          "type": "integer"
+        },
+        "two_star": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.BookResponse": {
+      "properties": {
+        "authors": {
+          "items": {
+            "$ref": "#/definitions/goodreads.BookContributor"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the book this response does not model as its own\nmember, mirroring the book's Apollo cache entity: the unflattened description with its HTML,\nevery genre, series and detail field (ASIN, edition list links, awards, quotes, shelving\nstats) and any field Goodreads adds later. The work entity's unmodelled fields sit under\n`work`, the series entities' under `series`, and each contributor's under `contributors`\n(aligned with `authors`).",
+          "type": "object"
+        },
+        "format": {
+          "example": "Hardcover",
+          "type": "string"
+        },
+        "genres": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "example": "2767052",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "isbn": {
+          "type": "string"
+        },
+        "isbn13": {
+          "type": "string"
+        },
+        "language": {
+          "example": "English",
+          "type": "string"
+        },
+        "pages": {
+          "example": 374,
+          "type": "integer"
+        },
+        "publication_date": {
+          "example": "2008-10-14",
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "rating": {
+          "$ref": "#/definitions/goodreads.BookRating"
+        },
+        "series": {
+          "example": "The Hunger Games #1",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "title": {
+          "example": "The Hunger Games",
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.Edition": {
+      "properties": {
+        "asin": {
+          "description": "Amazon ASIN of the edition.",
+          "type": "string"
+        },
+        "author_links": {
+          "description": "AuthorLinks are the credited authors with their Goodreads ids and\nprofile URLs (`authors` above has only the names).",
+          "items": {
+            "$ref": "#/definitions/goodreads.AuthorLink"
+          },
+          "type": "array"
+        },
+        "authors": {
+          "description": "Names of the authors credited on the edition.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "average_rating": {
+          "description": "Average rating of the edition out of 5.",
+          "example": 4.35,
+          "type": "number"
+        },
+        "book_id": {
+          "description": "Goodreads book id of this edition.",
+          "type": "string"
+        },
+        "format": {
+          "description": "Binding or format of the edition, such as `Hardcover`.",
+          "example": "Hardcover",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "ImageURL is the cover thumbnail the row shows.",
+          "type": "string"
+        },
+        "isbn": {
+          "description": "ISBN-10 of the edition.",
+          "type": "string"
+        },
+        "isbn13": {
+          "description": "ISBN-13 of the edition.",
+          "type": "string"
+        },
+        "language": {
+          "description": "Language the edition is published in.",
+          "type": "string"
+        },
+        "pages": {
+          "description": "Number of pages in the edition.",
+          "type": "integer"
+        },
+        "publication_date": {
+          "description": "Publication date as Goodreads shows it, such as `October 14th 2008`.",
+          "example": "October 14th 2008",
+          "type": "string"
+        },
+        "publisher": {
+          "description": "Publisher of the edition.",
+          "type": "string"
+        },
+        "ratings_count": {
+          "description": "Number of ratings the edition has received.",
+          "type": "integer"
+        },
+        "title": {
+          "description": "Title of the edition.",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Goodreads URL of the edition's book page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.EditionsResponse": {
+      "properties": {
+        "book_id": {
+          "description": "Goodreads book id that was requested.",
+          "type": "string"
+        },
+        "editions": {
+          "description": "Editions of the work on this page.",
+          "items": {
+            "$ref": "#/definitions/goodreads.Edition"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras returns what the page carries beyond the fields above (meta\ntags, header links, page-number links).",
+          "type": "object"
+        },
+        "first_published": {
+          "example": "June 26th 1997",
+          "type": "string"
+        },
+        "has_next": {
+          "description": "HasNext is true when the page links a next page of editions.",
+          "type": "boolean"
+        },
+        "page": {
+          "description": "Page number of editions returned.",
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the work as shown on the editions page.",
+          "type": "string"
+        },
+        "total_count": {
+          "description": "TotalCount is the \"of N\" in \"Showing 1-10 of 1,315\": every edition the\nwork has, across pages.",
+          "type": "integer"
+        },
+        "work_author": {
+          "description": "WorkAuthor and FirstPublished come from the page's \"by <author> First\npublished <date>\" heading.",
+          "type": "string"
+        },
+        "work_id": {
+          "description": "Goodreads work id shared by all the editions listed.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.GenreBookItem": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "author_id": {
+          "type": "string"
+        },
+        "average_rating": {
+          "example": 4.47,
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "description": "ImageURL is the cover thumbnail the row shows.",
+          "type": "string"
+        },
+        "publication_year": {
+          "type": "integer"
+        },
+        "ratings_count": {
+          "type": "integer"
+        },
+        "shelved_count": {
+          "description": "ShelvedCount is how many users have shelved this specific book under\nthis genre tag — a per-genre popularity signal distinct from the\nbook's overall ratings_count.",
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.GenreResponse": {
+      "properties": {
+        "books": {
+          "items": {
+            "$ref": "#/definitions/goodreads.GenreBookItem"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras returns what the page carries beyond the fields above (meta\ntags, the tagged lists, quotes and videos side boxes with their links).",
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_count": {
+          "description": "TotalCount is the \"of N\" in \"Showing 1-50 of 100,000\": the number of\nbooks Goodreads says are shelved under the tag.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.ListDirectoryItem": {
+      "properties": {
+        "category": {
+          "example": "general",
+          "type": "string"
+        },
+        "id": {
+          "example": "1",
+          "type": "string"
+        },
+        "name": {
+          "example": "Best Books Ever",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.ListResponse": {
+      "properties": {
+        "books": {
+          "items": {
+            "$ref": "#/definitions/goodreads.BookListItem"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Best Books Ever",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.ListsResponse": {
+      "properties": {
+        "lists": {
+          "items": {
+            "$ref": "#/definitions/goodreads.ListDirectoryItem"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.Quote": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "book_id": {
+          "type": "string"
+        },
+        "book_title": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "likes": {
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "work_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.Review": {
+      "properties": {
+        "comment_count": {
+          "type": "integer"
+        },
+        "contains_spoilers": {
+          "type": "boolean"
+        },
+        "date": {
+          "example": "2020-09-18",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the Review entity that the members above do not model (the original HTML text, ids, edit and shelf members), with the reviewer user entity's unmodelled fields under `reviewer`.",
+          "type": "object"
+        },
+        "like_count": {
+          "type": "integer"
+        },
+        "rating": {
+          "example": 5,
+          "type": "integer"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewer_url": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.ReviewsResponse": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/goodreads.Review"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.SearchResponse": {
+      "properties": {
+        "query": {
+          "description": "Search query that was run.",
+          "type": "string"
+        },
+        "results": {
+          "description": "Books matching the query.",
+          "items": {
+            "$ref": "#/definitions/goodreads.SearchResult"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.SearchResult": {
+      "properties": {
+        "author": {
+          "description": "Name of the book's author.",
+          "type": "string"
+        },
+        "author_id": {
+          "description": "Goodreads author id.",
+          "type": "string"
+        },
+        "average_rating": {
+          "description": "Average rating of the book out of 5.",
+          "example": 4.35,
+          "type": "number"
+        },
+        "description": {
+          "description": "Book description, shortened to a short excerpt.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the autocomplete record that the members above do not model, with the shape of the upstream JSON: the full title with series, the author profile URL and the description's original HTML.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Goodreads book id.",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the book cover image.",
+          "type": "string"
+        },
+        "pages": {
+          "description": "Number of pages in the book.",
+          "type": "integer"
+        },
+        "ratings_count": {
+          "description": "Number of ratings the book has received.",
+          "type": "integer"
+        },
+        "title": {
+          "description": "Title of the book as Goodreads shows it.",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Goodreads URL of the book page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.authorBooksResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.AuthorBooksResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.authorQuotesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.AuthorQuotesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.authorResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.AuthorResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.bookResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.BookResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.editionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.EditionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.genreResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.GenreResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.listResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.ListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.listsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.ListsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "goodreads.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/goodreads.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/goodreads/author/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Goodreads author profile: bio, birth/death dates, website, genres, photo, and aggregate rating stats.",
+        "operationId": "goodreads-author",
+        "parameters": [
+          {
+            "description": "Goodreads author id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "153394"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.authorResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Goodreads author",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    },
+    "/goodreads/author/{id}/books": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the books of a Goodreads author by author `id`, about 30 per page; `page` is 1-based and defaults to 1. Each book has its `id`, title, author, average rating, ratings count and Goodreads URL, and the `id` can be used to look up the full book.",
+        "operationId": "goodreads-author-books",
+        "parameters": [
+          {
+            "description": "Goodreads author id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "153394"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.authorBooksResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Goodreads author's books",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    },
+    "/goodreads/author/{id}/quotes": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns an author's paginated attributed-quotes list (quote text, tags, like count, and — when the quote is credited to a specific book — that book's title, id, and work id).",
+        "operationId": "goodreads-author-quotes",
+        "parameters": [
+          {
+            "description": "Goodreads author id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "153394"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.authorQuotesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Goodreads author's attributed quotes",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    },
+    "/goodreads/book/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Goodreads book: description, authors, series, genres, format, pages, publisher, publication date, ISBNs, and aggregate rating with the full 1-5 star distribution.",
+        "operationId": "goodreads-book",
+        "parameters": [
+          {
+            "description": "Goodreads book id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "2767052"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.bookResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Goodreads book",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    },
+    "/goodreads/book/{id}/editions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a work's paginated edition list (per-edition book id, format, page count, publication date, publisher, ISBN/ISBN13/ASIN, language, and rating) — every other translation, printing, and format of the requested book id. Goodreads keys editions by a separate \"work id\", not the book id in the path; requests against a book with no editions data return an upstream error.",
+        "operationId": "goodreads-book-editions",
+        "parameters": [
+          {
+            "description": "Goodreads book id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "2767052"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.editionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Goodreads book's editions",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    },
+    "/goodreads/book/{id}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a book's featured reviews (reviewer, rating, text, date, like/comment counts, spoiler flag), sorted by like count.",
+        "operationId": "goodreads-book-reviews",
+        "parameters": [
+          {
+            "description": "Goodreads book id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "2767052"
+          },
+          {
+            "description": "Max reviews, default 10, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Goodreads book's featured reviews",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    },
+    "/goodreads/genre/{name}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns up to 50 books on a Goodreads genre/shelf tag page (e.g. fantasy, romance, science-fiction), Goodreads' per-tag \"top books\" view: title, author, average rating, ratings count, publication year, and how many times the book was shelved under this specific tag. Goodreads' genre/shelf taxonomy is an open, user-generated folksonomy of thousands of tags, not a small fixed list, so there is no directory endpoint — pass any known tag slug, e.g. from a book's genres[] field or a value seen on goodreads.com. There is no pagination beyond the first 50.",
+        "operationId": "goodreads-genre",
+        "parameters": [
+          {
+            "description": "Goodreads genre/shelf tag",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "type": "string",
+            "x-example": "fantasy"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.genreResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Goodreads genre shelf",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    },
+    "/goodreads/list/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Goodreads Listopia list (ranked book list) by id, paginated.",
+        "operationId": "goodreads-list",
+        "parameters": [
+          {
+            "description": "Goodreads list id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.listResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Goodreads Listopia list",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    },
+    "/goodreads/lists": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a catalog of well-known Goodreads Listopia lists (id, name, category). Goodreads has no directory or search endpoint for the tens of thousands of user-created lists, so this is served from a live popular-lists source when available, falling back to a curated, hand-picked catalog otherwise. Pass a returned id to GET /goodreads/list/{id} for that list's ranked book contents. Category enum: `general`, `genre`, `era`, `young_adult`, `children`, `holiday`.",
+        "operationId": "goodreads-lists",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.listsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List curated Goodreads Listopia lists",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    },
+    "/goodreads/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Goodreads for books by title or author using `q`, returning up to `limit` results (default 10, max 50). Each result has its id, title, author and author id, average rating, ratings count, page count, a truncated description, cover image URL and Goodreads URL. Only books are returned, not authors or lists.",
+        "operationId": "goodreads-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "hunger games"
+          },
+          {
+            "description": "Max results, default 10, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/goodreads.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Goodreads books",
+        "tags": [
+          "goodreads"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "goodreads"
+    }
+  ]
+}
